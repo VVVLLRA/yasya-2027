@@ -53,7 +53,7 @@ main[data-state=reading]{height:max(100dvh,calc(var(--sheet) + 16svh + 72px + en
 [data-state=reading] article{transform:translate(-50%,calc(-100% - 5svh)) rotate(-1.1deg)}
 [data-state=reading] #back{display:block}
 #back:hover{text-decoration:underline;text-underline-offset:4px}
-[data-state=reading] canvas{display:block;width:min(16vw,11svh);height:auto;left:83%;top:-12%;z-index:6;transform:rotate(15deg);filter:drop-shadow(1px 5px 3px var(--dark));animation:settle .42s ease-out}
+:is([data-state=reading],[data-state=closing]) canvas{display:block;width:min(16vw,11svh);height:auto;left:83%;top:-12%;z-index:6;transform:rotate(15deg);filter:drop-shadow(1px 5px 3px var(--dark));animation:settle .42s ease-out}
 @keyframes settle{from{opacity:0;transform:translateY(-16px) rotate(5deg)}}
 @media(max-width:600px) and (orientation:portrait){
  :root{--width:88vw;--size:min(27vw,16svh)}
@@ -66,7 +66,7 @@ h2,p{margin-bottom:.65em}
 .portrait{display:block;width:100%;height:auto;max-height:44svh;aspect-ratio:1.16;object-fit:cover;object-position:50% 45%}
 @media(max-aspect-ratio:11/10){
  article{width:min(97%,520px)}
- [data-state=reading] canvas{left:84%;width:min(15vw,9svh)}
+ :is([data-state=reading],[data-state=closing]) canvas{left:84%;width:min(15vw,9svh)}
  #back{font-size:15px}
 }
 @media(max-height:700px){
@@ -80,3 +80,5 @@ h2,p{margin-bottom:.65em}
  article{width:98%;font-size:14px;line-height:1.16;letter-spacing:-.055em}
  #back{bottom:4px;padding:8px}
 }
+[data-state=closing] canvas{animation:settle .32s ease-in reverse forwards}
+@media(prefers-reduced-motion:reduce){[data-state=closing] canvas{display:none}}

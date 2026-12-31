@@ -124,18 +124,28 @@ function measureSheet(){
  if(!card.hidden)main.style.setProperty('--sheet',card.offsetHeight+'px')
 }
 new ResizeObserver(measureSheet).observe(card)
-seal.onclick=()=>{
- main.dataset.state='opening';seal.disabled=true;scene.style.transition='none'
+function moveLetter(closing){
+ // Preserve the visible envelope position when leaving the long, scrolled page.
+ const scroll=closing?window.scrollY:0
+ main.dataset.state=closing?'closing':'opening'
+ if(closing)window.scrollTo(0,0)
+ seal.disabled=true;scene.style.transition='none'
  card.hidden=false
  measureSheet()
  const travel=card.offsetHeight+(scene.offsetHeight-main.clientHeight)/2
- animate(2100,u=>{
+ animate(closing?1750:2100,progress=>{
+  const u=closing?1-progress:progress
   const open=ease(u/.34),out=ease((u-.29)/.71)
   flap(180*open)
   // The bottom of the sheet clears the envelope by 5svh.
-  scene.style.transform=`translateY(calc(${travel*out}px + ${11*out}svh)) rotate(${-3+3*open}deg)`
+  scene.style.transform=`translateY(calc(${(travel-scroll)*out}px + ${11*out}svh)) rotate(${-3+3*open}deg)`
   card.style.transform=`translate(-50%,calc(${-100*out}% - ${5*out}svh + ${(1-out)*10}px)) rotate(${-1.1*out}deg)`
  },()=>{
+  if(closing){
+   sealed()
+   seal.focus({preventScroll:true})
+   return
+  }
   main.dataset.state='reading'
   scene.style.transform='';card.style.transform=''
   canvas.style.opacity=1;canvas.style.transform=''
@@ -143,5 +153,6 @@ seal.onclick=()=>{
   card.focus({preventScroll:true})
  })
 }
-$('#back').onclick=()=>{window.scrollTo(0,0);sealed();seal.focus({preventScroll:true})}
+seal.onclick=()=>moveLetter(false)
+$('#back').onclick=()=>moveLetter(true)
 photo.decode().then(play,sealed)
