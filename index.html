@@ -4,11 +4,7 @@
 <meta name="theme-color" content="#9cb4c7"><title>Для Яси • 2027</title><meta name="description" content="Новогоднее письмо для тебя">
 <link rel="stylesheet" href="style.css"></head>
 <body>
-<div id="welcome" role="status" aria-live="polite">
-<div class="welcome-sky"></div>
-<div class="welcome-title">С Новым годом!</div>
-</div>
-<main data-state="loading">
+<main data-state="sealed">
 <div class="sky" aria-hidden="true"></div>
 <audio id="music" src="background.m4a" loop preload="auto"></audio>
 <h1><span>Я ценю и предпочитаю</span> <span>простые вещи, созданные</span> <span>руками человека. Я</span> <span>ремесленник и я вкладываю</span> <span>всего себя в то, что я</span> <span>делаю... Мое счастье в</span> <span>эмоциях, которые испытывают</span> <span>люди, откусывая мою</span> <span>конфету или передавая</span> <span>ее из руки в руку</span> <span>любимому человеку...</span></h1>
@@ -30,7 +26,7 @@
 <time class="postdate" datetime="2027-01-01">1.01.2027</time>
 </section>
 <button id="back">Свернуть письмо</button>
-
+<noscript><style>article[hidden]{display:block;z-index:10;bottom:0}button{display:none}</style></noscript>
 </main>
 <script>
 const music=document.getElementById('music')
