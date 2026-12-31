@@ -67,7 +67,7 @@ function animate(ms,update,done){
  tick(start)
 }
 function sealed(){
- main.dataset.state='sealed';scene.style.transform='';scene.style.transition=''
+ main.dataset.state='sealed';document.documentElement.classList.add('ready');scene.style.transform='';scene.style.transition=''
  card.hidden=true;seal.disabled=false;flap(0)
 }
 const intro=$('h1')
@@ -155,4 +155,4 @@ function moveLetter(closing){
 }
 seal.onclick=()=>moveLetter(false)
 $('#back').onclick=()=>moveLetter(true)
-photo.decode().then(play,sealed)
+photo.decode().then(()=>play(),()=>{sealed();document.documentElement.classList.add('ready')})
