@@ -1,0 +1,82 @@
+/* Hallmark · shape: letter · genre: modern-minimal · theme: custom · job: open · idea: "Жетон проходит между строк" · vibe: "бумага золото и зимний свет"
+ * paper: oklch(95% .01 80) · accent: oklch(65% .1 70) · display: Times New Roman · body: Arial · hero: letter · nav: none · footer: none · imagery: photographs · signature: coin
+ * axes: ivory/serif/gold · posture: centred · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: depth, use scanned paper */
+:root{--intro:"PT Mono","Courier New",monospace;--bg:#9cb4c7;--ink:#292422;--navy:#211e20;
+--dry:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='137' height='127'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.52 .61' numOctaves='3' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='5.4' intercept='-1.91'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath d='M0 0H137V127H0Z' filter='url(%23n)'/%3E%3C/svg%3E");--paper:#fbf9f2;--crease:#68533826;--shine:#ffffffcc;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.64 .87' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath d='M0 0h170v170H0z' filter='url(%23n)' opacity='.19'/%3E%3C/svg%3E");--shade:#26344a30;--dark:#27334355;--flap-rgb:36 28 21;--liner:linear-gradient(#d5d0cc,#c9c1bb);--font:Arial,sans-serif;--title:'Times New Roman',serif;--width:min(82vw,72svh,720px);--size:min(21vw,25svh,288px)}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px var(--font)}
+main{height:100svh;height:100dvh;min-height:360px;position:relative;overflow:clip;display:grid;place-items:center;isolation:isolate}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:-1;filter:saturate(.82) brightness(.94)}
+.sky,.sky::before,.sky::after{background-image:url(sky.png);background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+@media(min-aspect-ratio:2/3){
+ .sky{background-size:cover}
+ .sky::before,.sky::after{content:"";position:absolute;inset:0;background-size:min(79vw,85svh) auto}
+ .sky::before{background-position:left top;mask-image:radial-gradient(ellipse min(79vw,85svh) 76% at left top,black 59%,transparent)}
+ .sky::after{background-position:right bottom;mask-image:radial-gradient(ellipse min(79vw,85svh) 83% at right bottom,black 58%,transparent)}
+}
+button{touch-action:manipulation;color:inherit;border:0;background:none;font:inherit;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+button:disabled{cursor:default}button:active{transform:scale(.97)}
+h1{color:var(--navy);position:absolute;width:100%;margin:0;min-width:0;overflow-wrap:break-word;visibility:hidden;text-align:center;text-transform:uppercase;font:700 min(5.85vw,10svh)/1.12 var(--intro);letter-spacing:-.03em}
+h1,h2{-webkit-mask-image:var(--dry);mask-image:var(--dry)}
+h1 i:nth-child(5n){top:.018em;position:relative;opacity:.93}
+h1 i:nth-child(7n){top:-.013em;position:relative}
+h1 span{display:block;white-space:pre}
+h1 i{display:inline-block;font-style:normal}
+#scene{position:relative;width:var(--width);aspect-ratio:819/480;background:var(--liner);perspective:1600px;box-shadow:0 2px 3px var(--dark),0 12px 19px -10px var(--dark),0 38px 54px -21px var(--shade);transition:transform .75s cubic-bezier(.2,.8,.25,1);transform:rotate(-3deg)}
+#lid,.pocket,#seal,#lid div{position:absolute;inset:0}
+#lid div,.pocket,#seal,.postdate{background:url(envelope.png) 3.746% 88.09% / 217.338% 183.958% no-repeat}
+#lid{transform-origin:top;z-index:4}
+#lid div{clip-path:polygon(0 0,100% 0,97% 11%,52% 66%,50% 67%,48% 66%,3% 11%)}
+#lid.inside div{background-position:96.254% -31.017%;transform:scaleY(-1);clip-path:none}
+.pocket{background-position:96.254% 88.09%;clip-path:polygon(0 0,3% 11%,48% 65%,50% 67%,52% 65%,97% 11%,100% 0,100% 100%,0 100%);z-index:3}
+#seal{z-index:5;transition:transform .35s}
+/* Use the blank strip of paper just above the original printed date. */
+.postdate{position:absolute;z-index:5;pointer-events:none;left:76.19%;top:61.46%;width:17.1%;height:9.17%;background-size:1271.43% 2006.82%;background-position:40.244% 73.90%;display:grid;place-items:center;font:700 calc(var(--width) * .023) / 1 var(--intro);color:var(--ink);mask-image:radial-gradient(ellipse,var(--ink) 57%,transparent 73%)}
+[data-state=sealed] #scene:has(#seal:hover){transform:translateY(-7px) rotate(-1deg)}
+main:not([data-state=sealed]) #seal{pointer-events:none}
+canvas{position:absolute;left:50%;top:0;width:var(--size);height:var(--size);z-index:2;pointer-events:none;display:none}
+[data-state=playing] canvas{display:block}
+[data-state=playing] h1{visibility:visible}
+/* Keep the paper and falling coin behind the pocket and inside the bottom seam. */
+.slot,[data-state=playing] .coin-slot{position:absolute;inset:0;z-index:2;clip-path:inset(-5000px -40% 1%);pointer-events:none}
+article{position:absolute;top:0;left:50%;width:min(96%,54svh,510px);pointer-events:auto;font:clamp(15px,1.94svh,18px)/1.28 var(--intro);letter-spacing:-.03em;background:var(--grain),linear-gradient(179.8deg,transparent 29%,var(--crease) 33.15%,var(--shine) 33.45%,transparent 36%,transparent 62%,var(--crease) 66.45%,var(--shine) 66.8%,transparent 71%),linear-gradient(107deg,var(--shine),transparent 36%,var(--crease) 150%),var(--paper);box-shadow:0 1px 2px var(--shade),0 6px 12px var(--shade),2px 24px 44px -12px var(--dark);transform-origin:center}
+h2{font:700 clamp(22px,3.8svh,34px)/1.16 var(--intro);letter-spacing:-.04em;margin:0 0 1em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+p{margin:0 0 1em;opacity:.96}
+p:last-of-type{margin:0}
+#back{display:none;position:absolute;bottom:max(2svh,env(safe-area-inset-bottom));min-height:44px;z-index:8;padding:12px 20px;background:var(--paper);border-radius:24px;box-shadow:0 2px 8px var(--shade)}
+main[data-state=reading]{height:max(100dvh,calc(var(--sheet) + 16svh + 72px + env(safe-area-inset-bottom)))}
+[data-state=reading] #scene{position:absolute;top:calc(var(--sheet) + 11svh);transform:none}
+[data-state=reading] .slot{clip-path:none}
+[data-state=reading] article{transform:translate(-50%,calc(-100% - 5svh)) rotate(-1.1deg)}
+[data-state=reading] #back{display:block}
+#back:hover{text-decoration:underline;text-underline-offset:4px}
+[data-state=reading] canvas{display:block;width:min(16vw,11svh);height:auto;left:83%;top:-12%;z-index:6;transform:rotate(15deg);filter:drop-shadow(1px 5px 3px var(--dark));animation:settle .42s ease-out}
+@keyframes settle{from{opacity:0;transform:translateY(-16px) rotate(5deg)}}
+@media(max-width:600px) and (orientation:portrait){
+ :root{--width:88vw;--size:min(27vw,16svh)}
+ h2{font-size:clamp(22px,6.1vw,30px)}
+ h1{font-size:5.75vw;line-height:1.2}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.message{padding:3svh 6% 0}
+h2,p{margin-bottom:.65em}
+.portrait{display:block;width:100%;height:auto;max-height:44svh;aspect-ratio:1.16;object-fit:cover;object-position:50% 45%}
+@media(max-aspect-ratio:11/10){
+ article{width:min(97%,520px)}
+ [data-state=reading] canvas{left:84%;width:min(15vw,9svh)}
+ #back{font-size:15px}
+}
+@media(max-height:700px){
+ article{font-size:clamp(14px,2.3svh,16px);line-height:1.2}
+ .message{padding:2svh 5% 0}
+ .portrait{max-height:39svh}
+ h2{font-size:22px}
+ h2,p{margin-bottom:.5em}
+}
+@media(max-height:500px){
+ article{width:98%;font-size:14px;line-height:1.16;letter-spacing:-.055em}
+ #back{bottom:4px;padding:8px}
+}
